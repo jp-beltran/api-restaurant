@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { TablesSessionsController } from '@/controllers/tables-sessions-controller';
+import { TablesSessionsController } from "@/controllers/tables-sessions-controller";
 
 const tablesSessionsRoutes = Router();
-const tablesSessionsController = new TablesSessionsController;
+const tablesSessionsController = new TablesSessionsController();
 
+tablesSessionsRoutes.get("/", tablesSessionsController.index);
+tablesSessionsRoutes.patch("/:id", tablesSessionsController.update);
 tablesSessionsRoutes.post("/", tablesSessionsController.create);
-
 
 export { tablesSessionsRoutes };
